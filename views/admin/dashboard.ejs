@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – Parking Point</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+  <style>
+    body { background: #f4f6f9; }
+    .sidebar { background: #34495e; min-height: 100vh; padding: 20px 0; }
+    .sidebar h4 { color: orange; text-align: center; padding: 10px 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .sidebar a { display: block; color: #ccc; padding: 10px 20px; text-decoration: none; font-weight: 600; }
+    .sidebar a:hover { color: orange; background: rgba(255,255,255,0.05); }
+    .stat-card { border-radius: 12px; padding: 20px; color: #fff; margin-bottom: 20px; }
+    .stat-card h2 { font-size: 2.5rem; font-weight: 700; margin: 0; }
+    .stat-card p  { margin: 0; font-size: 0.9rem; opacity: 0.85; }
+    .topbar { background: #fff; padding: 15px 25px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h5 { margin: 0; color: #34495e; font-weight: 700; }
+    table thead th { background: #34495e; color: #fff; }
+  </style>
+</head>
+<body>
+<div class="container-fluid p-0">
+  <div class="row m-0">
+
+    <!-- Sidebar -->
+    <div class="col-md-2 p-0 sidebar">
+      <h4>🅿 ParkPoint</h4>
+      <a href="/admin/dashboard">📊 Dashboard</a>
+      <a href="/admin/users">👥 Users</a>
+      <a href="/admin/vehicles">🚗 Vehicles</a>
+      <a href="/admin/logout" style="color:orange; margin-top:30px;">🚪 Logout</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="col-md-10 p-0">
+      <div class="topbar">
+        <h5>Admin Dashboard</h5>
+        <span class="text-muted small">Logged in as: <strong><%= adminEmail %></strong></span>
+      </div>
+
+      <div class="p-4">
+
+        <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
+          <div class="alert alert-danger"><%= Array.isArray(error) ? error[0] : error %></div>
+        <% } %>
+        <% if (typeof success !== 'undefined' && success && success.length > 0) { %>
+          <div class="alert alert-success"><%= Array.isArray(success) ? success[0] : success %></div>
+        <% } %>
+
+        <!-- Stat cards -->
+        <div class="row">
+          <div class="col-md-3">
+            <div class="stat-card" style="background:linear-gradient(135deg,#667eea,#764ba2)">
+              <p>Total Users</p>
+              <h2><%= stats.totalUsers %></h2>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card" style="background:linear-gradient(135deg,#f093fb,#f5576c)">
+              <p>Agents</p>
+              <h2><%= stats.agents %></h2>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">
+              <p>Vehicles Parked Now</p>
+              <h2><%= stats.parkedNow %></h2>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">
+              <p>Total Sessions</p>
+              <h2><%= stats.totalSessions %></h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent users table -->
+        <div class="card mt-3">
+          <div class="card-header"><strong>Registered Users</strong></div>
+          <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Joined</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% users.forEach(u => { %>
+                <tr>
+                  <td><%= u.id %></td>
+                  <td><%= u.name %></td>
+                  <td><%= u.username %></td>
+                  <td><%= u.email %></td>
+                  <td>
+                    <% if (u.user_type === 1) { %>
+                      <span class="badge badge-info">Agent</span>
+                    <% } else { %>
+                      <span class="badge badge-secondary">User</span>
+                    <% } %>
+                  </td>
+                  <td><%= new Date(u.created_at).toLocaleDateString() %></td>
+                </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Currently parked vehicles -->
+        <div class="card mt-4">
+          <div class="card-header"><strong>Currently Parked Vehicles (<%= activeVehicles.length %>)</strong></div>
+          <div class="card-body p-0">
+            <% if (activeVehicles.length > 0) { %>
+            <table class="table table-striped mb-0">
+              <thead>
+                <tr><th>Owner</th><th>Vehicle</th><th>Number</th><th>Entry Date</th><th>Token</th></tr>
+              </thead>
+              <tbody>
+                <% activeVehicles.forEach(v => { %>
+                <tr>
+                  <td><%= v.Owner_name %></td>
+                  <td><%= v.Vehicle_name %></td>
+                  <td><%= v.Vehicle_number %></td>
+                  <td><%= v.Entry_date %></td>
+                  <td><%= v.Token_number %></td>
+                </tr>
+                <% }) %>
+              </tbody>
+            </table>
+            <% } else { %>
+              <p class="p-3 text-muted">No vehicles currently parked.</p>
+            <% } %>
+          </div>
+        </div>
+
+      </div><!-- end .p-4 -->
+    </div><!-- end main -->
+
+  </div>
+</div>
+</body>
+</html>

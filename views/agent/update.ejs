@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Parking – Update Exit</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+        crossorigin="anonymous" />
+  <link rel="stylesheet" href="/agent/css/style.css" />
+</head>
+<body>
+  <div class="header">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-12 text-center" id="header">
+          <h1>Parking Lot Management System</h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 text-center mb-3">
+          <h2 class="register">Update Exit Date Form</h2>
+
+          <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
+            <div class="alert alert-danger">
+              <%= Array.isArray(error) ? error[0] : error %>
+            </div>
+          <% } %>
+
+          <!--
+            PHP original: action="updatesave.php" method="post"
+            Node.js:      action="/agent/vehicles/:token/exit" method="POST"
+          -->
+          <form action="/agent/vehicles/<%= vehicle.Token_number %>/exit" method="POST">
+
+            <div class="input-group mb-3">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="owner">Vehicle Owner Name:</span>
+              </div>
+              <input type="text" name="owner_name"
+                     value="<%= vehicle.Owner_name %>" class="form-control" />
+            </div>
+
+            <div class="input-group mb-3">
+              <div class="input-group-prepend">
+                <span class="input-group-text">Vehicle Name:</span>
+              </div>
+              <input type="text" name="vehicle_name"
+                     value="<%= vehicle.Vehicle_name %>" class="form-control" />
+            </div>
+
+            <div class="input-group mb-3">
+              <div class="input-group-prepend">
+                <span class="input-group-text">Vehicle Number:</span>
+              </div>
+              <input type="text" name="vehicle_number"
+                     value="<%= vehicle.Vehicle_number %>" class="form-control" />
+            </div>
+
+            <div class="input-group mb-3">
+              <div class="input-group-prepend">
+                <span class="input-group-text">Entry Date:</span>
+              </div>
+              <input type="text" name="entry_date"
+                     value="<%= vehicle.Entry_date %>" class="form-control" />
+            </div>
+
+            <div class="input-group mb-3">
+              <div class="input-group-prepend">
+                <span class="input-group-text">Exit Date:</span>
+              </div>
+              <input type="datetime-local" name="exit_date" class="form-control" required />
+            </div>
+
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text">Token Number:</span>
+              </div>
+              <input type="number" name="Token"
+                     value="<%= vehicle.Token_number %>" class="form-control" />
+            </div>
+
+            <input type="submit" class="btn btn-primary my-3" value="Save Exit" />
+            <a href="/agent/dashboard" class="btn btn-secondary my-3">Cancel</a>
+          </form>
+        </div>
+
+        <div class="col-md-6">
+          <img src="/agent/images/car.png" class="car"
+               style="width:650px; height:250px; margin-top:200px;" alt="car picture" />
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

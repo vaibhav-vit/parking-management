@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Reports – Admin | Parking Point</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+  <style>
+    body { background: #f4f6f9; }
+    .sidebar { background: #34495e; min-height: 100vh; padding: 20px 0; }
+    .sidebar h4 { color: orange; text-align: center; padding: 10px 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .sidebar a { display: block; color: #ccc; padding: 10px 20px; text-decoration: none; font-weight: 600; }
+    .sidebar a:hover, .sidebar a.active { color: orange; }
+    .topbar { background: #fff; padding: 15px 25px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
+    table thead th { background: #34495e; color: #fff; }
+  </style>
+</head>
+<body>
+<div class="container-fluid p-0">
+  <div class="row m-0">
+    <div class="col-md-2 p-0 sidebar">
+      <h4>🅿 ParkPoint</h4>
+      <a href="/admin/dashboard">📊 Dashboard</a>
+      <a href="/admin/users">👥 Users</a>
+      <a href="/admin/vehicles" class="active">🚗 Vehicles</a>
+      <a href="/admin/logout" style="color:orange; margin-top:30px;">🚪 Logout</a>
+    </div>
+    <div class="col-md-10 p-0">
+      <div class="topbar">
+        <h5>Vehicle Reports</h5>
+        <span class="text-muted small">Logged in as: <strong><%= adminEmail %></strong></span>
+      </div>
+      <div class="p-4">
+
+        <h5 class="mb-3">Currently Parked (<%= active.length %>)</h5>
+        <div class="card mb-4">
+          <div class="card-body p-0">
+            <% if (active.length > 0) { %>
+            <table class="table table-striped mb-0">
+              <thead><tr><th>Owner</th><th>Vehicle</th><th>Number</th><th>Entry Date</th><th>Token</th></tr></thead>
+              <tbody>
+                <% active.forEach(v => { %>
+                <tr>
+                  <td><%= v.Owner_name %></td><td><%= v.Vehicle_name %></td>
+                  <td><%= v.Vehicle_number %></td><td><%= v.Entry_date %></td><td><%= v.Token_number %></td>
+                </tr>
+                <% }) %>
+              </tbody>
+            </table>
+            <% } else { %><p class="p-3 text-muted">No vehicles currently parked.</p><% } %>
+          </div>
+        </div>
+
+        <h5 class="mb-3">Completed Sessions (<%= completed.length %>)</h5>
+        <div class="card">
+          <div class="card-body p-0">
+            <% if (completed.length > 0) { %>
+            <table class="table table-striped mb-0">
+              <thead><tr><th>Owner</th><th>Vehicle</th><th>Number</th><th>Entry</th><th>Exit</th><th>Token</th></tr></thead>
+              <tbody>
+                <% completed.forEach(v => { %>
+                <tr>
+                  <td><%= v.Owner_name %></td><td><%= v.Vehicle_name %></td>
+                  <td><%= v.Vehicle_number %></td><td><%= v.Entry_date %></td>
+                  <td><%= v.Exit_date %></td><td><%= v.Token_number %></td>
+                </tr>
+                <% }) %>
+              </tbody>
+            </table>
+            <% } else { %><p class="p-3 text-muted">No completed sessions.</p><% } %>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

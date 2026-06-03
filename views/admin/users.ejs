@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users – Admin | Parking Point</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+  <style>
+    body { background: #f4f6f9; }
+    .sidebar { background: #34495e; min-height: 100vh; padding: 20px 0; }
+    .sidebar h4 { color: orange; text-align: center; padding: 10px 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .sidebar a { display: block; color: #ccc; padding: 10px 20px; text-decoration: none; font-weight: 600; }
+    .sidebar a:hover, .sidebar a.active { color: orange; }
+    .topbar { background: #fff; padding: 15px 25px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
+    table thead th { background: #34495e; color: #fff; }
+  </style>
+</head>
+<body>
+<div class="container-fluid p-0">
+  <div class="row m-0">
+    <div class="col-md-2 p-0 sidebar">
+      <h4>🅿 ParkPoint</h4>
+      <a href="/admin/dashboard">📊 Dashboard</a>
+      <a href="/admin/users" class="active">👥 Users</a>
+      <a href="/admin/vehicles">🚗 Vehicles</a>
+      <a href="/admin/logout" style="color:orange; margin-top:30px;">🚪 Logout</a>
+    </div>
+    <div class="col-md-10 p-0">
+      <div class="topbar">
+        <h5>All Users</h5>
+        <span class="text-muted small">Logged in as: <strong><%= adminEmail %></strong></span>
+      </div>
+      <div class="p-4">
+        <div class="card">
+          <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+              <thead>
+                <tr><th>ID</th><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Joined</th></tr>
+              </thead>
+              <tbody>
+                <% users.forEach(u => { %>
+                <tr>
+                  <td><%= u.id %></td>
+                  <td><%= u.name %></td>
+                  <td><%= u.username %></td>
+                  <td><%= u.email %></td>
+                  <td>
+                    <% if (u.user_type === 1) { %>
+                      <span class="badge badge-info">Agent</span>
+                    <% } else { %>
+                      <span class="badge badge-secondary">User</span>
+                    <% } %>
+                  </td>
+                  <td><%= new Date(u.created_at).toLocaleDateString() %></td>
+                </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

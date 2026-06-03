@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make Parking Admin – Parking Point</title>
+  <link rel="stylesheet" href="/agent/admin.css" />
+</head>
+<body>
+
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12 text-center" id="header">
+        <h1>Parking Lot Management System</h1>
+        <ul>
+          <li><a href="/agent/dashboard">Home</a></li>
+          <li><a href="/agent/records">All Records</a></li>
+          <li><a href="/agent/make-admin">Make Parking Admin</a></li>
+          <li><a style="color:orange;" href="/logout">Logout <%= username %></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="form">
+    <div class="admin-form">
+      <h1>Admin Form</h1>
+
+      <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
+        <p style="color:red; font-size:16px;">
+          <%= Array.isArray(error) ? error[0] : error %>
+        </p>
+      <% } %>
+      <% if (typeof success !== 'undefined' && success && success.length > 0) { %>
+        <p style="color:green; font-size:16px;">
+          <%= Array.isArray(success) ? success[0] : success %>
+        </p>
+      <% } %>
+
+      <!--
+        PHP original: action="registration.php" method="post"
+        Node.js:      action="/agent/make-admin" method="POST"
+        Note: The original stored username+plaintext password.
+              We now store email+bcrypt hash (security improvement).
+      -->
+      <form action="/agent/make-admin" method="POST">
+        <label for="username">Email:</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <input type="email" name="username" id="username" placeholder="Admin Email" required />
+        <br /><br />
+
+        <label for="password">Password:</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <input type="password" name="password" id="password" placeholder="Password" required />
+        <br /><br />
+
+        <label for="co-password">Confirm Password:</label>&nbsp;&nbsp;&nbsp;
+        <input type="password" name="co-password" id="co-password" placeholder="Confirm Password" required />
+        <br /><br />
+
+        <input type="submit" class="submit" value="Submit" />
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up – Parking Point</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp,container-queries"></script>
+</head>
+<body>
+  <div class="bg-gray-50">
+    <div class="min-h-screen flex flex-col items-center justify-center py-6 px-4">
+      <div class="max-w-md w-full">
+
+        <a href="/">
+          <img src="/images/logo/logo.png" alt="logo" class="w-40 mb-4 mx-auto block" />
+        </a>
+
+        <div class="p-8 grid grid-cols-12 rounded-2xl bg-white shadow">
+          <h2 class="text-gray-800 text-center mb-4 col-span-12 text-2xl font-bold">User Registration</h2>
+
+          <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
+            <p class="text-red-500 text-sm text-left mb-2 col-span-12">
+              <%= Array.isArray(error) ? error[0] : error %>
+            </p>
+          <% } %>
+
+          <% if (typeof success !== 'undefined' && success && success.length > 0) { %>
+            <p class="text-green-500 text-sm text-left mb-2 col-span-12">
+              <%= Array.isArray(success) ? success[0] : success %>
+            </p>
+          <% } %>
+
+          <form action="/signup" method="POST" class="col-span-12 grid grid-cols-12 gap-4">
+
+            <div class="col-span-12">
+              <label class="text-gray-800 text-sm mb-2 block">Username</label>
+              <input
+                name="username" type="text" required
+                value="<%= (typeof old !== 'undefined' && old.username) ? old.username : '' %>"
+                class="w-full text-gray-800 text-sm border border-gray-300 px-4 py-3 rounded-md outline-cyan-600"
+                placeholder="Enter username"
+              />
+            </div>
+
+            <div class="col-span-12">
+              <label class="text-gray-800 text-sm mb-2 block">Email</label>
+              <input
+                name="email" type="email" required
+                value="<%= (typeof old !== 'undefined' && old.email) ? old.email : '' %>"
+                class="w-full text-gray-800 text-sm border border-gray-300 px-4 py-3 rounded-md outline-cyan-600"
+                placeholder="Enter email"
+              />
+            </div>
+
+            <div class="col-span-6">
+              <label class="text-gray-800 text-sm mb-2 block">Password</label>
+              <input
+                name="password" type="password" required
+                class="w-full text-gray-800 text-sm border border-gray-300 px-4 py-3 rounded-md outline-cyan-600"
+                placeholder="Enter password"
+              />
+            </div>
+
+            <div class="col-span-6">
+              <label class="text-gray-800 text-sm mb-2 block">Confirm Password</label>
+              <input
+                name="confirm_password" type="password" required
+                class="w-full text-gray-800 text-sm border border-gray-300 px-4 py-3 rounded-md outline-cyan-600"
+                placeholder="Confirm password"
+              />
+            </div>
+
+            <!-- User type radio -->
+            <div class="flex gap-x-4 px-1 col-span-12">
+              <div class="flex items-center">
+                <input
+                  id="user" value="0" name="user_type" type="radio"
+                  <%= (typeof old === 'undefined' || !old.user_type || old.user_type == 0) ? 'checked' : '' %>
+                  class="h-4 w-4 shrink-0 text-cyan-600 focus:ring-cyan-500 border-gray-300 rounded-full"
+                />
+                <label for="user" class="ml-3 block text-sm text-gray-800">User</label>
+              </div>
+              <div class="flex items-center">
+                <input
+                  id="agent" value="1" name="user_type" type="radio"
+                  <%= (typeof old !== 'undefined' && old.user_type == 1) ? 'checked' : '' %>
+                  class="h-4 w-4 shrink-0 text-cyan-600 focus:ring-cyan-500 border-gray-300 rounded-full"
+                />
+                <label for="agent" class="ml-3 block text-sm text-gray-800">Agent</label>
+              </div>
+            </div>
+
+            <div class="col-span-12 my-2">
+              <button
+                type="submit"
+                class="w-full py-3 px-4 text-base font-semibold tracking-wide rounded-lg text-white bg-cyan-500 hover:bg-cyan-600 focus:outline-none"
+              >Sign Up</button>
+            </div>
+
+            <p class="text-gray-800 text-sm col-span-12 text-center">
+              Already have an account?
+              <a href="/login" class="text-cyan-500 hover:underline ml-1 whitespace-nowrap font-semibold">Sign In</a>
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>

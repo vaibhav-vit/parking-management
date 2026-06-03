@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> – Parking Point</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp,container-queries"></script>
+</head>
+<body>
+  <div class="bg-gray-50">
+    <div class="min-h-screen flex flex-col items-center justify-center py-6 px-4">
+      <div class="max-w-md w-full">
+
+        <a href="/">
+          <img src="/images/logo/logo.png" alt="logo" class="w-40 mb-4 mx-auto block" />
+        </a>
+
+        <div class="p-8 rounded-2xl bg-white shadow">
+          <h2 class="text-gray-800 text-center text-2xl font-bold">User Sign in</h2>
+
+          <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
+            <p class="text-red-500 text-sm text-center mt-3 mb-1">
+              <%= Array.isArray(error) ? error[0] : error %>
+            </p>
+          <% } %>
+
+          <% if (typeof success !== 'undefined' && success && success.length > 0) { %>
+            <p class="text-green-500 text-sm text-center mt-3 mb-1">
+              <%= Array.isArray(success) ? success[0] : success %>
+            </p>
+          <% } %>
+
+          <form action="/login" method="POST" class="mt-8 space-y-4">
+            <div>
+              <label class="text-gray-800 text-sm mb-2 block">User name</label>
+              <input
+                name="username"
+                type="text"
+                required
+                value="<%= (typeof old !== 'undefined' && old.username) ? old.username : '' %>"
+                class="w-full text-gray-800 focus:border-cyan-500 focus:ring-cyan-500 text-sm border border-gray-300 px-4 py-3 rounded-md outline-cyan-600"
+                placeholder="Enter user name"
+              />
+            </div>
+
+            <div>
+              <label class="text-gray-800 text-sm mb-2 block">Password</label>
+              <input
+                name="password"
+                type="password"
+                required
+                class="w-full text-gray-800 focus:border-cyan-500 focus:ring-cyan-500 text-sm border border-gray-300 px-4 py-3 rounded-md outline-cyan-600"
+                placeholder="Enter password"
+              />
+            </div>
+
+            <!-- User type radio (0 = user, 1 = agent) -->
+            <div class="flex gap-x-4">
+              <div class="flex items-center">
+                <input
+                  id="user" value="0" name="user_type" type="radio"
+                  <%= (typeof old === 'undefined' || !old.user_type || old.user_type == 0) ? 'checked' : '' %>
+                  class="h-4 w-4 shrink-0 text-cyan-600 focus:ring-cyan-500 border-gray-300 rounded-full"
+                />
+                <label for="user" class="ml-3 block text-sm text-gray-800">User</label>
+              </div>
+              <div class="flex items-center">
+                <input
+                  id="agent" value="1" name="user_type" type="radio"
+                  <%= (typeof old !== 'undefined' && old.user_type == 1) ? 'checked' : '' %>
+                  class="h-4 w-4 shrink-0 text-cyan-600 focus:ring-cyan-500 border-gray-300 rounded-full"
+                />
+                <label for="agent" class="ml-3 block text-sm text-gray-800">Agent</label>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center">
+                <input
+                  id="remember-me" name="remember-me" type="checkbox"
+                  class="h-4 w-4 shrink-0 text-cyan-600 focus:ring-cyan-500 border-gray-300 rounded"
+                />
+                <label for="remember-me" class="ml-3 block text-sm text-gray-800">Remember me</label>
+              </div>
+              <div class="text-sm">
+                <a href="/forgot-password" class="text-cyan-500 hover:underline font-semibold">Forgot your password?</a>
+              </div>
+            </div>
+
+            <div class="!mt-8">
+              <button
+                type="submit"
+                class="w-full py-3 px-4 text-base font-semibold tracking-wide rounded-lg text-white bg-cyan-500 hover:bg-cyan-600 focus:outline-none"
+              >Sign in</button>
+            </div>
+
+            <p class="text-gray-800 text-sm !mt-8 text-center">
+              Don't have an account?
+              <a href="/signup" class="text-cyan-500 hover:underline ml-1 whitespace-nowrap font-semibold">Register here</a>
+            </p>
+          </form>
+
+          <!-- Admin login link -->
+          <p class="text-gray-400 text-xs text-center mt-4">
+            <a href="/admin/login" class="hover:underline">Admin Login</a>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>
